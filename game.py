@@ -22,10 +22,12 @@ def main() -> None:
     # input
     while running:
         start = input("Blightfall\nSelect 1 for START\nSelect 2 for CREDITS")
-        if start == 1:
+        if start == "1":
             running = False
-        elif start == 2:
+        elif start == "2":
             print("Code by Isaac Ip. That's it.")
+    
+    print("Code by Isaac Ip. That's it.")
            
 
     # output
