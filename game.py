@@ -24,8 +24,8 @@ def main() -> None:
         start = input("Blightfall\nSelect 1 for START\nSelect 2 for CREDITS")
         if start == 1:
             running = False
-        else if start == 2:
-        print("Code by Isaac Ip. That's it.")
+        elif start == 2:
+            print("Code by Isaac Ip. That's it.")
            
 
     # output
