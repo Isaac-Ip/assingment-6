@@ -13,6 +13,7 @@ import trap_path
 import shop_path
 import stat_path
 import research_path
+import dungeon_path
 
 
 def main() -> None:
@@ -25,7 +26,7 @@ def main() -> None:
     endings[stat_path] = "Stat ending"
     endings[research_path] = "Research ending"
 
-    # input
+    # menu
     while running:
         start = input("Blightfall\nSelect 1 for START\nSelect 2 for CREDITS\n")
         if start == "1":
@@ -33,13 +34,14 @@ def main() -> None:
         elif start == "2":
             print("Code by Isaac Ip. That's it.")
     
+    # beginning option
     print("The news broadcast began. Everyone knew what was happening. "
         "Just a week ago, the world had found what looked like a remnant of a "
         "small building. When explorers entered the building, they found "
         "bottles of a strange liquid, which they recovered and brought back "
         "to you and your team of bio researchers of a money hungry company. "
         "One VIP of the company tells your people to inspect their "
-        "contents, and in their rush, knocked one of said bottles on his 
+        "contents, and in their rush, knocked one of said bottles on his "
         "pants. The liquid started moving on its own, swallowing the man "
         "whole, and seeing this, you ran. You went home, shaking, and a 
         "coworker calls you. You pick up the phone, and he says: \"The VIP "
@@ -49,12 +51,11 @@ def main() -> None:
         "room that contains that... thing, it's cracking. It looks "
         "like it might not last another week. And the thing is "
         "slowly getting stronger.\" He hangs up, and now you have a choice: "
-        "Investigate the ruins, research a cure, or spend the rest of "
-        "time with your family and friends, waiting until the 'thing' "
-        "devours everyone and everything. What do you do? ")
+        "Investigate the ruins, research a cure, . What do you do? ")
 
-
-           
+    begin = = input("Do you: A - Investigate the ruins, B - Research a cure, "
+        "or C - or spend the rest of your time with your family and friends, "
+        "waiting until the 'thing' devours everyone and everything? ")
 
     # output
     print("\nDone.")
