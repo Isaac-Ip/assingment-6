@@ -17,6 +17,7 @@ import dungeon_path
 def main() -> None:
     """The main() function just calls other functions, returns None."""
     active = True
+    question = True
     death = ""
     endings = {}
     endings['1'] = "Combat ending"
@@ -60,37 +61,29 @@ def main() -> None:
     for char in intro:
         print(char, end="", flush=True)
         time.sleep(0.01)  
-        
     time.sleep(2)
-    begin = input("Do you: A - Investigate the ruins, \n"
-        "B - Research a cure, or \n"
-        "C - or spend the rest of your time with your family \n"
-        "and friends, waiting until the 'thing' devours \n"
-        "everyone and everything? \n")
 
-    active = True
-    while active:
+    while question:
+        begin = input("Do you: A - Investigate the ruins, \n"
+            "B - Research a cure, or \n"
+            "C - or spend the rest of your time with your family \n"
+            "and friends, waiting until the 'thing' devours \n"
+            "everyone and everything? \n")
+
         match begin.upper():
             case "A":
                 print("\nYou investigate the ruins, and go down the hatch. ")
                 average = dungeon_path.dungeon(endings, death)
-                active = False
+                question = False
             case "B":
                 print("\nYou head back, helping the research of a cure. ")
                 average = research_path.research(endings)
-                active = False
+                question = False
             case "C":
                 print(endings['quick_ending'])
-                active = False
+                question = False
             case _:
-                print("\nInvalid choice. Choice will be made now.")
-                begin = random.randint(1, 3)
-                if begin == 1:
-                    begin = "A"
-                if begin == 2:
-                    begin = "B"
-                if begin == 3:
-                    begin = "C"
+                print("\nInvalid choice. ")
                 
 
     # output

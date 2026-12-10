@@ -17,59 +17,93 @@ import stat_path
 
 def dungeon(endings: dict, death: str) -> str:
     """The dungeon() function returns the dungeon ending."""
-    active = True
-    floor = 1
-    path = {}
-    path[1] = "enemy room"
-    path[2] = "item room"
-    path[3] = "trap room"
-    path[4] = "unknown room"
-    path[5] = "shop room"
-    path[6] = "upgrade room"
-    path[7] = "boss room"
 
-    hp = 50
-    atk = 3
-    agi = 5
+    # shows what room options
+    room = {}
+    room[1] = "enemy room" # includes normal, elite and boss monsters
+    room[2] = "item room"
+    room[3] = "trap room"
+    room[4] = "shop room"
+    room[5] = "upgrade room"
+    room[6] = "unknown room"
+
+    # to transfer to next function
+    path = {}
+    path[1] = combat_path.enemy
+    path[2] = item_path.item
+    path[3] = trap_path.trap
+    path[4] = shop_path.shop
+    path[5] = stat_path.stats
+    path[6] = path[random.randint(1, 4)]
+
+    status = {}
+    status['level'] = 0
+    status['boosted_atk'] = 1
+    status['boosted_max_hp'] = 1
+    status['boosted_agi'] = 1
+    status['alive'] = True
+    status['hp'] = 50
+    status['max_hp'] = 50
+    status['atk'] = 3
+    status['agi'] = 5
+    status['floor'] = 1
+    status['inventory'] = []
+    status['gold'] = 0
+    status['exp'] = 0
+    status['exp_to_next_level'] = 100
 
     print("You enter the dungeon...")
     print("Enter STAT to check current stats before entering a room.")
     time.sleep(1)
-    while active:
-        print(f"You are now on floor {floor}.")
-        path_1 = random.randint(1, 6)
+
+    while status['alive']:
+        print(f"You are now on floor {status['floor']}.")
         time.sleep(0.5)
-        path_2 = random.randint(1, 6)
-        time.sleep(0.5)
-        path_3 = random.randint(1, 6)
-        time.sleep(0.5)
+
+        # reset a new path
+        path[6] = path[random.randint(1, 4)]
+
+        # generate different unique rooms
+        path_1, path_2, path_3 = random.sample(range(1, 7), 3)
+
+        # activate next sequence
         question = True
 
         while question:
-            path_choice = input(f"In front of you is A: {path[path_1]}, "
-            f"B: {path[path_3]}, and a C: {path[path_3]}. "
+            path_choice = input(f"In front of you is A: {room[path_1]}, "
+            f"B: {room[path_2]}, and a C: {room[path_3]}. "
             "Which room will you enter?\n")
 
             match path_choice.upper():
                 case "A":
-                    print(f"\nYou enter the {path[path_1]}.")
+                    print(f"\nYou enter the {room[path_1]}.")
+                    status = path[path_1](status['alive'], status['hp'],
+                    status['max_hp'], status['atk'], status['agi'],
+                    status['floor'])
                     question = False
                 case "B":
-                    print(f"\nYou enter the {path[path_2]}.")
+                    print(f"\nYou enter the {room[path_2]}.")
+                    status = path[path_2](status['alive'], status['hp'],
+                    status['max_hp'], status['atk'], status['agi'],
+                    status['floor'])
                     question = False
                 case "C":
-                    print(f"\nYou enter the {path[path_3]}.")
+                    print(f"\nYou enter the {room[path_3]}.")
+                    status = path[path_3](status['alive'], status['hp'],
+                    status['max_hp'], status['atk'], status['agi'],
+                    status['floor'])
                     question = False
                 case "STAT":
-                    print(f"\nHP: {hp}   ATK: {atk}   AGI: {agi}\n")
+                    print(f"\nHP: {status['hp']}/{status['max_hp']}   "  
+                    f"ATK: {status['atk']}   AGI: {status['agi']}\n")
                 case _:
                     print("\nInvalid choice. Choice will be made now.")
                     begin = random.randint(1, 3)
                     if begin == 1:
                         begin = "A"
-                    if begin == 2:
+                    elif begin == 2:
                         begin = "B"
-                    if begin == 3:
+                    elif begin == 3:
                         begin = "C"
         
     

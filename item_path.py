@@ -2,61 +2,23 @@
 """
 Created by: Isaac Ip
 Created on: Dec 2026
-This module calculates the average of the user's marks.
+This module lets the user enter the dungeon.
 """
 
 
 from typing import List
+import time
+import random
+import combat_path
+import item_path
+import trap_path
+import shop_path
+import stat_path
 
+def item(alive, hp: int, max_hp: int, atk: int, agi: int, floor: int) -> str:
+    """The item() function returns the item room outcome."""
+        
+    alive = False
 
-def average_of_marks(array_of_numbers: List[int]) -> float:
-   """The sum_of_numbers() function calculates the average of the user's marks,
-   returns the sum as int."""
-
-   average = 0
-
-   for counter in array_of_numbers:
-       average += counter
-
-   average = average / len(array_of_numbers)
-
-   return average
-
-
-def main() -> None:
-   """The main() function just calls other functions, returns None."""
-
-   list = []
-   average = 0
-   mark = ""
-   running = True
-
-   # input
-   while running:
-       mark = input("What is your mark: ")
-       if mark.upper() != "STOP":
-           try:
-               check = int(mark)
-           except ValueError:
-               print("Invalid input.")
-           else:
-               if  check >= 0 and check <= 100:
-                   list.append(check)
-               else:
-                   print(f"Input must be within 0-100%.")
-       else:
-           running = False
-
-   average = average_of_marks(list)
-
-   # output
-   print(f"\nThe average mark is: {average:.2f}%.")
-
-   print("\nDone.")
-
-
-if __name__ == "__main__":
-   main()
-
-
-
+    return alive
+ 
