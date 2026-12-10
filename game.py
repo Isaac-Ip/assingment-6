@@ -10,11 +10,6 @@ from typing import List
 import time
 import random
 
-import combat_path
-import item_path
-import trap_path
-import shop_path
-import stat_path
 import research_path
 import dungeon_path
 
@@ -22,15 +17,16 @@ import dungeon_path
 def main() -> None:
     """The main() function just calls other functions, returns None."""
     active = True
+    death = ""
     endings = {}
-    endings['combat_path'] = "Combat ending"
-    endings['item_path'] = "Item ending"
-    endings['trap_path'] = "Trap ending"
-    endings['shop_path'] = "Shop ending"
-    endings['stat_path'] = "Stat ending"
-    endings['research_path'] = "Research ending"
-    endings['dungeon_path'] = "Dungeon ending"
-    endings['quick_ending'] = "Quick ending"
+    endings['1'] = "Combat ending"
+    endings['2'] = "Item ending"
+    endings['3'] = "Trap ending"
+    endings['4'] = "Shop ending"
+    endings['5'] = "Stat ending"
+    endings['6'] = "Research ending"
+    endings['7'] = ""
+    endings['8'] = "Quick ending"
 
     # menu
     while active:
@@ -77,11 +73,11 @@ def main() -> None:
         match begin.upper():
             case "A":
                 print("\nYou investigate the ruins, and go down the hatch. ")
-                average = dungeon_path.dungeon(list)
+                average = dungeon_path.dungeon(endings, death)
                 active = False
             case "B":
                 print("\nYou head back, helping the research of a cure. ")
-                average = research_path.research(list)
+                average = research_path.research(endings)
                 active = False
             case "C":
                 print(endings['quick_ending'])
@@ -98,7 +94,7 @@ def main() -> None:
                 
 
     # output
-    print("\nDone.")
+    print(average)
 
 
 if __name__ == "__main__":
