@@ -27,6 +27,7 @@ def main() -> None:
     endings[stat_path] = "Stat ending"
     endings[research_path] = "Research ending"
     endings[dungeon_path] = "Dungeon ending"
+    endings[quick_ending] = "Quick ending"
 
     # menu
     while running:
@@ -60,13 +61,13 @@ def main() -> None:
 
     match begin.upper():
         case "A":
-            print("Excellent!")
+            average = dungeon(list)
         case "B":
-            print("Good job!")
+            average = research(list)
         case "C":
-            print("Average.")
+            print(endings[quick_ending])
         case _:
-            print("Invalid grade.")
+            average = average_of_marks(list)
 
     # output
     print("\nDone.")
