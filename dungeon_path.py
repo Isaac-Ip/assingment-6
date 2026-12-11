@@ -34,7 +34,14 @@ def dungeon(status: dict) -> str:
     time.sleep(1)
 
     while status['alive']:
-        print(f"You are currently on floor {status['floor']}.")
+        # update stats
+        status['hp'] = 
+
+        # tell player their current stats
+        print(f"You are currently on floor {status['floor']}.\n"
+        f"You are level {status['lvl']} "
+        f"({status['exp']}/{status['exp_to_lvl']})\n"
+        f"You have {status['gold']} gold.")
         time.sleep(0.5)
 
         # reset a new path and generate different unique rooms
