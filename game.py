@@ -17,7 +17,7 @@ import dungeon_path
 def main() -> None:
     """The main() function just calls other functions, returns None."""
     active = True
-    question = True
+    action = ""
     death = ""
     endings = {}
     endings['1'] = "Combat ending"
@@ -31,9 +31,11 @@ def main() -> None:
 
     # menu
     while active:
-        start = input("\nBlightfall\nSelect 1 for START\nSelect 2 for CREDITS\nSelect 3 for INSTRUCTIONS\n")
+        start = input("\nBlightfall\nSelect 1 for START\n"
+        "Select 2 for CREDITS\nSelect 3 for INSTRUCTIONS\n")
         if start == "3":
-            print("Pick an option from the menu. If you don't pick one, the game will choose for you.")
+            print("Pick an option from the menu."
+            " Different choices lead to different outcomes.")
         elif start == "2":
             print("Code by Isaac Ip. That's it.")
         elif start == "1":
@@ -58,12 +60,13 @@ def main() -> None:
                 "slowly getting stronger.\" He hangs up, and now you have \n"
                 "a choice, but what will you do? \n")
             
+    # lil fancy intro text blurb that has a typing effect (no more)
     for char in intro:
         print(char, end="", flush=True)
         time.sleep(0.01)  
     time.sleep(2)
 
-    while question:
+    while action.upper() not in ["A", "B", "C"]:
         begin = input("Do you: A - Investigate the ruins, \n"
             "B - Research a cure, or \n"
             "C - or spend the rest of your time with your family \n"
@@ -74,14 +77,11 @@ def main() -> None:
             case "A":
                 print("\nYou investigate the ruins, and go down the hatch. \n")
                 average = dungeon_path.dungeon(endings, death)
-                question = False
             case "B":
                 print("\nYou head back, helping the research of a cure. \n")
                 status = research_path.research(endings, death)
-                question = False
             case "C":
                 print(endings['8'])
-                question = False
             case _:
                 print("\nInvalid choice. ")
                 

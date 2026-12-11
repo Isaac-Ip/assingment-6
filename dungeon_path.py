@@ -18,6 +18,8 @@ import stat_path
 def dungeon(endings: dict, death: str) -> str:
     """The dungeon() function returns the dungeon ending."""
 
+    action = ""
+    
     # shows what room options
     room = {}
     room[1] = "enemy room" # includes normal, elite and boss monsters
@@ -42,29 +44,32 @@ def dungeon(endings: dict, death: str) -> str:
     status['boosted_max_hp'] = 1
     status['boosted_agi'] = 1
     status['alive'] = True
-    status['hp'] = 50
-    status['max_hp'] = 50
-    status['atk'] = 3
+    status['hp'] = 100
+    status['max_hp'] = 100
+    status['atk'] = 10
     status['agi'] = 5
-    status['mana'] = 50
-    status['max_mana'] = 50
+    status['mp'] = 50
+    status['max_mp'] = 50
     status['floor'] = 1
-    status['inventory'] = {}
-    status['inventory']['weapon'] = "empty"
-    status['inventory']['armor'] = "empty"
-    status['inventory']['ring'] = "empty"
-    status['inventory']['bread'] = 0
-    status['inventory']['whetstone'] = 0
+    status['inv'] = {}
+    status['inv']['weapon'] = "empty"
+    status['inv']['armor'] = "empty"
+    status['inv']['ring'] = "empty"
+    status['inv']['bread'] = 0
+    status['inv']['stone'] = 0
     status['gold'] = 0
     status['exp'] = 0
     status['exp_to_lvl'] = 100
+    status['kills'] = 0
+    status['e_kills'] = 0
+    status['mob'] = ""
 
     print("You enter the dungeon...")
-    print("\nNote: Enter STAT to check current stats before entering a room.\n")
+    print("\nNote: Enter STAT to check current stats before picking a room.\n")
     time.sleep(1)
 
     while status['alive']:
-        print(f"You are now on floor {status['floor']}.")
+        print(f"You are currently on floor {status['floor']}.")
         time.sleep(0.5)
 
         # reset a new path
@@ -74,9 +79,7 @@ def dungeon(endings: dict, death: str) -> str:
         path_1, path_2, path_3 = random.sample(range(1, 7), 3)
 
         # activate next sequence
-        question = True
-
-        while question:
+        while action.upper() not in ["A", "B", "C"]:
             path_choice = input(f"In front of you is A: {room[path_1]}, "
             f"B: {room[path_2]}, and a C: {room[path_3]}. "
             "Which room will you enter?\n")
@@ -85,15 +88,12 @@ def dungeon(endings: dict, death: str) -> str:
                 case "A":
                     print(f"\nYou enter the {room[path_1]}.")
                     status = path[path_1](status)
-                    question = False
                 case "B":
                     print(f"\nYou enter the {room[path_2]}.")
                     status = path[path_2](status)
-                    question = False
                 case "C":
                     print(f"\nYou enter the {room[path_3]}.")
                     status = path[path_3](status)
-                    question = False
                 case "STAT":
                     print(
                     f"\nLVL: {status['lvl']} "
@@ -101,20 +101,12 @@ def dungeon(endings: dict, death: str) -> str:
                     f"HP: {status['hp']}/{status['max_hp']}   "
                     f"ATK: {status['atk']}   "  
                     f"AGI: {status['agi']}   "
-                    f"MANA: {status['mana']}/{status['max_mana']}\n")
+                    f"MP: {status['mp']}/{status['max_mp']}\n")
                 case _:
-                    print("\nInvalid choice. Choice will be made now.")
-                    begin = random.randint(1, 3)
-                    if begin == 1:
-                        begin = "A"
-                    elif begin == 2:
-                        begin = "B"
-                    elif begin == 3:
-                        begin = "C"
+                    print("\nInvalid choice. Please try again.")
         
     
-    death = "dungeon"
-    endings['7'] = f"You died by a {death}."
+    endings['7'] = f"You died by a {status['mob']} monster."
 
     return endings['7']
  
