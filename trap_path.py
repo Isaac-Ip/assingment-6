@@ -17,7 +17,8 @@ import stat_path
 
 def trap(status: dict) -> str:
     """The trap() function returns the trap room outcome."""
-        
+    
+    status['dead'] = "spikes"
     status['alive'] = False
 
     return status

@@ -10,7 +10,7 @@ import time
 import random
 
 
-def research(endings, death) -> str:
+def research(status: dict) -> str:
     """The research() function returns the research area outcome."""
         
     alive = False

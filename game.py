@@ -18,16 +18,46 @@ def main() -> None:
     """The main() function just calls other functions, returns None."""
     active = True
     action = ""
-    death = ""
-    endings = {}
-    endings['1'] = "Combat ending"
-    endings['2'] = "Item ending"
-    endings['3'] = "Trap ending"
-    endings['4'] = "Shop ending"
-    endings['5'] = "Stat ending"
-    endings['6'] = "Research ending"
-    endings['7'] = ""
-    endings['8'] = "\nQuick ending"
+
+    # set stats
+    status = {}
+    status['lvl'] = 0
+    status['boosted_atk'] = 1
+    status['boosted_max_hp'] = 1
+    status['boosted_agi'] = 1
+    status['alive'] = True
+    status['hp'] = 100
+    status['max_hp'] = 100
+    status['atk'] = 10
+    status['agi'] = 5
+    status['mp'] = 50
+    status['max_mp'] = 50
+    status['floor'] = 1
+    status['inv'] = {}
+    status['inv']['weapon'] = "empty"
+    status['inv']['armor'] = "empty"
+    status['inv']['ring'] = "empty"
+    status['inv']['bread'] = 0
+    status['inv']['pot'] = 0
+    status['gold'] = 0
+    status['exp'] = 0
+    status['exp_to_lvl'] = 100
+    status['kills'] = 0
+    status['e_kills'] = 0
+    status['dead'] = ""
+    status['endings'] = {}
+    status['endings'][1] = "Research"
+    status['endings'][2] = f"You died by a {status['dead']} monster."
+    status['endings'][3] = f"You died to a {status['dead']} trap."
+
+    # shows what room options
+    status['room'] = {}
+    status['room'][1] = "item room"
+    status['room'][2] = "enemy room" # includes normal, elite and boss monsters
+    status['room'][3] = "trap room"
+    status['room'][4] = "shop room"
+    status['room'][5] = "upgrade room"
+    status['room'][6] = "unknown room"
 
     # menu
     while active:
@@ -64,30 +94,30 @@ def main() -> None:
     for char in intro:
         print(char, end="", flush=True)
         time.sleep(0.01)  
-    time.sleep(2)
+    time.sleep(1)
 
     while action.upper() not in ["A", "B", "C"]:
-        begin = input("Do you: A - Investigate the ruins, \n"
+        action = input("Do you: A - Investigate the ruins, \n"
             "B - Research a cure, or \n"
             "C - or spend the rest of your time with your family \n"
             "and friends, waiting until the 'thing' devours \n"
             "everyone and everything? \n")
 
-        match begin.upper():
+        match action.upper():
             case "A":
                 print("\nYou investigate the ruins, and go down the hatch. \n")
-                average = dungeon_path.dungeon(endings, death)
+                end = dungeon_path.dungeon(status)
             case "B":
                 print("\nYou head back, helping the research of a cure. \n")
-                status = research_path.research(endings, death)
+                end = research_path.research(status)
             case "C":
-                print(endings['8'])
+                print("REPLACE SOMETHING HERE")
             case _:
                 print("\nInvalid choice. ")
                 
 
     # output
-    print(average)
+    print(end)
 
 
 if __name__ == "__main__":
