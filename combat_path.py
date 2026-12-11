@@ -15,10 +15,10 @@ import trap_path
 import shop_path
 import stat_path
 
-def enemy(alive, hp: int, max_hp: int, atk: int, agi: int, floor: int) -> str:
+def enemy(status: dict) -> str:
     """The enemy() function returns the enemy room outcome."""
         
-    alive = False
+    status['alive'] = False
 
-    return alive
+    return status
  

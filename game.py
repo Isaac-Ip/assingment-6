@@ -27,7 +27,7 @@ def main() -> None:
     endings['5'] = "Stat ending"
     endings['6'] = "Research ending"
     endings['7'] = ""
-    endings['8'] = "Quick ending"
+    endings['8'] = "\nQuick ending"
 
     # menu
     while active:
@@ -72,15 +72,15 @@ def main() -> None:
 
         match begin.upper():
             case "A":
-                print("\nYou investigate the ruins, and go down the hatch. ")
+                print("\nYou investigate the ruins, and go down the hatch. \n")
                 average = dungeon_path.dungeon(endings, death)
                 question = False
             case "B":
-                print("\nYou head back, helping the research of a cure. ")
-                average = research_path.research(endings)
+                print("\nYou head back, helping the research of a cure. \n")
+                status = research_path.research(endings, death)
                 question = False
             case "C":
-                print(endings['quick_ending'])
+                print(endings['8'])
                 question = False
             case _:
                 print("\nInvalid choice. ")

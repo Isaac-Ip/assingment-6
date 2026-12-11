@@ -37,7 +37,7 @@ def dungeon(endings: dict, death: str) -> str:
     path[6] = path[random.randint(1, 4)]
 
     status = {}
-    status['level'] = 0
+    status['lvl'] = 0
     status['boosted_atk'] = 1
     status['boosted_max_hp'] = 1
     status['boosted_agi'] = 1
@@ -46,14 +46,21 @@ def dungeon(endings: dict, death: str) -> str:
     status['max_hp'] = 50
     status['atk'] = 3
     status['agi'] = 5
+    status['mana'] = 50
+    status['max_mana'] = 50
     status['floor'] = 1
-    status['inventory'] = []
+    status['inventory'] = {}
+    status['inventory']['weapon'] = "empty"
+    status['inventory']['armor'] = "empty"
+    status['inventory']['ring'] = "empty"
+    status['inventory']['bread'] = 0
+    status['inventory']['whetstone'] = 0
     status['gold'] = 0
     status['exp'] = 0
-    status['exp_to_next_level'] = 100
+    status['exp_to_lvl'] = 100
 
     print("You enter the dungeon...")
-    print("Enter STAT to check current stats before entering a room.")
+    print("\nNote: Enter STAT to check current stats before entering a room.\n")
     time.sleep(1)
 
     while status['alive']:
@@ -77,25 +84,24 @@ def dungeon(endings: dict, death: str) -> str:
             match path_choice.upper():
                 case "A":
                     print(f"\nYou enter the {room[path_1]}.")
-                    status = path[path_1](status['alive'], status['hp'],
-                    status['max_hp'], status['atk'], status['agi'],
-                    status['floor'])
+                    status = path[path_1](status)
                     question = False
                 case "B":
                     print(f"\nYou enter the {room[path_2]}.")
-                    status = path[path_2](status['alive'], status['hp'],
-                    status['max_hp'], status['atk'], status['agi'],
-                    status['floor'])
+                    status = path[path_2](status)
                     question = False
                 case "C":
                     print(f"\nYou enter the {room[path_3]}.")
-                    status = path[path_3](status['alive'], status['hp'],
-                    status['max_hp'], status['atk'], status['agi'],
-                    status['floor'])
+                    status = path[path_3](status)
                     question = False
                 case "STAT":
-                    print(f"\nHP: {status['hp']}/{status['max_hp']}   "  
-                    f"ATK: {status['atk']}   AGI: {status['agi']}\n")
+                    print(
+                    f"\nLVL: {status['lvl']} "
+                    f"({status['exp']}/{status['exp_to_lvl']})"
+                    f"HP: {status['hp']}/{status['max_hp']}   "
+                    f"ATK: {status['atk']}   "  
+                    f"AGI: {status['agi']}   "
+                    f"MANA: {status['mana']}/{status['max_mana']}\n")
                 case _:
                     print("\nInvalid choice. Choice will be made now.")
                     begin = random.randint(1, 3)

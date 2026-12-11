@@ -15,10 +15,10 @@ import trap_path
 import shop_path
 import stat_path
 
-def item(alive, hp: int, max_hp: int, atk: int, agi: int, floor: int) -> str:
+def item(status: dict) -> str:
     """The item() function returns the item room outcome."""
         
-    alive = False
+    status['alive'] = False
 
-    return alive
+    return status
  

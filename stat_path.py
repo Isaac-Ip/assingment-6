@@ -15,10 +15,10 @@ import trap_path
 import shop_path
 import stat_path
 
-def stats(alive, hp: int, max_hp: int, atk: int, agi: int, floor: int) -> str:
+def stats(status: dict) -> str:
     """The stats() function returns the stats room outcome."""
         
-    alive = False
+    status['alive'] = False
 
-    return alive
+    return status
  
