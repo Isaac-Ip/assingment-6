@@ -27,31 +27,47 @@ def main() -> None:
     status['boosted_max_hp'] = 1
     status['boosted_agi'] = 1
     status['alive'] = True
-    status['base_hp'] = 100
+    status['exp'] = 0
+    status['exp_to_lvl'] = 100
+
+    # base stats
+    status['base_hp'] = 100 
+    status['base_atk'] = 10
+    status['base_agi'] = 5
+
+    # current stats and later updated based on level and equipment
     status['hp'] = 100
     status['max_hp'] = 100
-    status['base_atk'] = 10
     status['atk'] = 10
-    status['base_agi']
     status['agi'] = 5
     status['mp'] = 50
     status['max_mp'] = 50
     status['floor'] = 1
+
+    # inventory
     status['inv'] = {}
-    status['inv']['weapon'] = "empty"
-    status['inv']['armor'] = "empty"
-    status['inv']['ring'] = "empty"
+    status['inv']['weapon'] = "nothing"
+    status['inv']['weapon_boost'] = 0
+    status['inv']['helmet'] = "nothing"
+    status['inv']['helmet_boost'] = 0
+    status['inv']['chest'] = "nothing"
+    status['inv']['chest_boost'] = 0
+    status['inv']['greaves'] = "nothing"
+    status['inv']['greaves_boost'] = 0
+    status['inv']['boots'] = "nothing"
+    status['inv']['boots_boost'] = 0
+    status['inv']['ring'] = "nothing"
+    status['inv']['ring_boost'] = 0
     status['inv']['bread'] = 0
     status['inv']['pot'] = 0
     status['gold'] = 0
-    status['exp'] = 0
-    status['exp_to_lvl'] = 100
 
     # kills for next floor
     status['kills'] = 0
     status['e_kills'] = 0
 
-    # magic types
+    # magic and enemy types
+    status['mob'] = ""
     status['element'] = {}
     status['element']['type'] = ""
     status['element']['fire'] = 0
@@ -62,9 +78,12 @@ def main() -> None:
     # death and endings
     status['dead'] = ""
     status['endings'] = {}
-    status['endings'][1] = "Research"
+    status['endings'][1] = "Currently in Item Room"
     status['endings'][2] = f"You were killed by a {status['dead']} monster."
     status['endings'][3] = f"You fell to a {status['dead']} trap."
+    status['endings'][4] = "Currently in Shop Room"
+    status['endings'][5] = "Currently in Upgrade Room"
+    status['endings'][6] = "Currently in Unknown Room"
 
     # shows what room options
     status['room'] = {}

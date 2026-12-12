@@ -25,10 +25,12 @@ def enemy(status: dict) -> str:
         status['dead'] = "boss"
     else:
         # weighted random choice for enemy type
-        status['dead'] = random.choices(["normal", "elite"], [0.8, 0.2])[0]
-        status['element']['type'] = random.choices(
-         ["fire", "water", "earth", "wind"],
-         [0.25, 0.25, 0.25, 0.25])[0]
+        status['dead'] = status['mob'] = random.choices(
+            ["normal", "elite"], [0.8, 0.2])[0]
+            
+    status['element']['type'] = random.choices(
+            ["fire", "water", "earth", "wind"],
+            [0.25, 0.25, 0.25, 0.25])[0]
 
     # set enemy stats based on type and floor
     if status['dead'] == "normal":
